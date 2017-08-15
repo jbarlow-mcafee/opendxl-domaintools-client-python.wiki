@@ -1,0 +1,71 @@
+This sample invokes and displays the results of a DomainTools "brand monitor"
+query via DXL.
+
+See [Brand Monitor Documentation](https://github.com/opendxl/opendxl-domaintools-service-python/wiki/Service-Methods#brand-monitor)
+for more details.
+
+The majority of the sample code is shown below:
+
+### Sample Code
+
+```python
+# Create the client
+with DxlClient(config) as dxl_client:
+
+    # Connect to the fabric
+    dxl_client.connect()
+
+    logger.info("Connected to DXL fabric.")
+
+    # Create client wrapper
+    client = DomainToolsApiClient(dxl_client)
+
+    # Invoke 'brand monitor' example method on service
+    resp_dict = client.brand_monitor("domaintools.com",
+        exclude=["auto", "best"])
+
+    # Print out the response (convert dictionary to JSON for pretty printing)
+    print("Response:\n{}".format(
+        MessageUtils.dict_to_json(resp_dict, pretty_print=True)))
+```
+
+Once a connection is established to the DXL fabric, a `DomainToolsApiClient`
+instance is created which will be used to invoke remote commands on the
+DomainTools API DXL service.
+
+Next, the `brand_monitor()` method is invoked with a search term and a `list` of
+domain names to exclude from the result set.  Note that the `exclude` argument
+is optional.
+                                             
+The final step is to display the contents of the returned dictionary (`dict`)
+which contains the results of the brand monitor query.
+
+From the DomainTools
+[Brand Monitor Documentation](https://www.domaintools.com/resources/api-documentation/brand-monitor/):
+
+> The Brand Monitor API will search across all new domain registrations worldwide,
+and return result sets consisting of domain names that contain a customer's
+brand or monitored word/string. The Brand Monitor API looks at country code TLDs
+and new generic TLDs, as well as the usual suspects of .COM, .NET,.ORG, etc.
+
+### Output
+
+The output should appear similar to the following:
+
+```json
+{
+    "response": {
+        "alerts": [],
+        "date": "2017-07-17",
+        "exclude": [],
+        "limit": 3000,
+        "new": true,
+        "on-hold": true,
+        "query": "domaintools",
+        "total": 0,
+        "utf8": false
+    }
+}
+```
+
+The received results are displayed.
