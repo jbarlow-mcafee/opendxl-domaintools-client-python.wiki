@@ -10,7 +10,7 @@
 
 **SDK Modules**
   
-  * [Client](https://opendxl.github.io/opendxl-domaintools-client-python/pydoc/dxldomaintoolsapiclient.client.html)
+  * [Client](https://opendxl.github.io/opendxl-domaintools-client-python/pydoc/dxldomaintoolsclient.client.html)             
 
 **Examples**
 
